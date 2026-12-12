@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ game.title }} — MiniGame Hub</title>
+  <link rel="stylesheet" href="{{ game.static_url }}/style.css">
+</head>
+<body>
+  <header class="game-header">
+    <a class="back-link" href="/">← Back to Hub</a>
+    <h1>{{ game.icon }} {{ game.title }}</h1>
+  </header>
+
+  <!-- Intro / difficulty selection -->
+  <section id="intro-screen" class="panel">
+    <h2>Choose your difficulty</h2>
+    <div id="difficulty-selector" class="difficulty-selector"></div>
+    <button id="start-btn" class="btn btn-primary">Start Round</button>
+    <p class="hint">Press keys <kbd>1</kbd>–<kbd>4</kbd> to answer fast. <kbd>Enter</kbd> starts a round.</p>
+  </section>
+
+  <!-- Active game -->
+  <section id="game-screen" class="panel hidden">
+    <div class="stats">
+      <span id="stat-score">Score: 0</span>
+      <span id="stat-streak">Streak: 0</span>
+      <span id="stat-lives">Lives: ❤❤❤</span>
+      <span id="stat-progress">1/10</span>
+    </div>
+
+    <div class="timer-wrap">
+      <div id="timer-bar" class="timer-bar"></div>
+      <span id="timer-text" class="timer-text"></span>
+    </div>
+
+    <div id="question" class="question"></div>
+    <div id="options" class="options"></div>
+    <div id="feedback" class="feedback"></div>
+  </section>
+
+  <!-- Round summary -->
+  <section id="summary-screen" class="panel hidden">
+    <h2>Round Complete!</h2>
+    <div id="summary-stats" class="summary-stats"></div>
+    <div class="summary-actions">
+      <button id="again-btn" class="btn btn-primary">Play Again</button>
+      <a href="/" class="btn btn-secondary">Back to Hub</a>
+    </div>
+  </section>
+
+  <script>
+    window.GAME_CONFIG = {{ config_json | safe }};
+  </script>
+  <script src="{{ game.static_url }}/game.js"></script>
+</body>
+</html>

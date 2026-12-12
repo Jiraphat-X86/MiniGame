@@ -1,0 +1,5 @@
+# Web framework + ASGI server + templating.
+# Install with:  py -3 -m pip install -r requirements.txt
+fastapi>=0.110
+uvicorn[standard]>=0.29
+jinja2>=3.1

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniGame Hub</title>
+  <link rel="stylesheet" href="/static/hub.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🎮 MiniGame Hub</h1>
+    <p>Pick a game and jump straight in.</p>
+  </header>
+
+  <main class="game-grid">
+    {% for game in games %}
+    <a class="game-card" href="{{ game.route_prefix }}/">
+      <span class="game-icon">{{ game.icon }}</span>
+      <h2 class="game-title">{{ game.title }}</h2>
+      <p class="game-desc">{{ game.description }}</p>
+      <div class="game-meta">
+        <span class="game-tag">{{ game.tag }}</span>
+        <span class="game-stars" title="Difficulty: {{ game.stars_min }}–{{ game.stars_max }} stars">
+          {% for i in range(game.stars_min, game.stars_max + 1) %}★{% endfor %}
+        </span>
+      </div>
+    </a>
+    {% endfor %}
+
+    <!--
+      Extensible slots. Drop a new package into games/, register it in
+      games/registry.py, and a real card replaces these placeholders automatically.
+    -->
+    <div class="game-card coming-soon">
+      <span class="game-icon">🕹️</span>
+      <h2 class="game-title">Game #2</h2>
+      <p class="game-desc">Coming soon — see README to add your own game.</p>
+      <div class="game-meta"><span class="game-tag">Soon</span></div>
+    </div>
+    <div class="game-card coming-soon">
+      <span class="game-icon">🧩</span>
+      <h2 class="game-title">Game #3</h2>
+      <p class="game-desc">Coming soon — see README to add your own game.</p>
+      <div class="game-meta"><span class="game-tag">Soon</span></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Built with FastAPI · add a game by dropping a folder into <code>games/</code>
+  </footer>
+</body>
+</html>
